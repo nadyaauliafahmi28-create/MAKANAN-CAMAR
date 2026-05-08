@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="container nav-container">
+        <h1 class="logo">Dashboard Admin</h1>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="login.html">Logout</a>
+        </nav>
+    </div>
+</header>
+
+<!-- BOX ADMIN -->
+<section class="admin-box container">
+
+    <h2>Akses Khusus Admin</h2>
+    <p class="admin-name">Nama Admin : <b>Nadya Aulia</b></p>
+
+    <hr>
+
+    <h3>Tambah Menu Makanan</h3>
+
+    <div class="menu-form">
+
+        <input type="text" id="namaMenu" placeholder="Nama makanan">
+
+        <input type="text" id="hargaMenu" placeholder="Harga makanan">
+
+        <button onclick="tambahMenu()">Tambah Menu</button>
+
+    </div>
+
+    <div id="listMenu" class="menu-list">
+
+        <div class="menu-item">
+            <span>Nasi Goreng Seafood - Rp25.000</span>
+            <button onclick="hapusMenu(this)">Hapus</button>
+        </div>
+
+        <div class="menu-item">
+            <span>Kepiting Saus Padang - Rp50.000</span>
+            <button onclick="hapusMenu(this)">Hapus</button>
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+
+function tambahMenu() {
+
+    const nama = document.getElementById("namaMenu").value;
+    const harga = document.getElementById("hargaMenu").value;
+
+    if(nama === "" || harga === "") {
+        alert("Isi semua data!");
+        return;
+    }
+
+    const list = document.getElementById("listMenu");
+
+    const item = document.createElement("div");
+    item.classList.add("menu-item");
+
+    item.innerHTML = `
+        <span>${nama} - Rp${harga}</span>
+        <button onclick="hapusMenu(this)">Hapus</button>
+    `;
+
+    list.appendChild(item);
+
+    document.getElementById("namaMenu").value = "";
+    document.getElementById("hargaMenu").value = "";
+
+}
+
+function hapusMenu(button) {
+    button.parentElement.remove();
+}
+
+</script>
+
+</body>
+</html>
